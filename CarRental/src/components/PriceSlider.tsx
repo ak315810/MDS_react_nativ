@@ -33,7 +33,7 @@ export function PriceSlider({
         value={value}
         onValueChange={onValueChange}
         minimumTrackTintColor={colors.turquoise}
-        maximumTrackTintColor={colors.border}
+        maximumTrackTintColor="#C0C0C0"
         thumbTintColor={colors.turquoise}
       />
 
@@ -47,12 +47,10 @@ export function PriceSlider({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
+    backgroundColor: colors.gray,
     borderRadius: 8,
-    padding: 16,
-    marginVertical: 12,
+    padding: 14,
+    marginVertical: 10,
   },
   row: {
     flexDirection: 'row',
@@ -60,19 +58,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   label: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: 'bold',
     color: colors.primary,
   },
   price: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: 'bold',
     color: colors.turquoise,
   },
   slider: {
     width: '100%',
     height: 40,
-    marginVertical: 4,
   },
   minMax: {
     fontSize: 12,

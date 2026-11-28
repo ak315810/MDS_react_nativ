@@ -17,18 +17,16 @@ export function CarCard({ brand, model, dailyPrice, specs, image, imageUrl, onPr
 
   return (
     <View style={styles.card}>
-      <View style={styles.row}>
-        <Image source={{ uri: photoUri }} style={styles.image} />
+      <Image source={{ uri: photoUri }} style={styles.image} />
 
-        <View style={styles.info}>
-          <Text style={styles.title}>{brand} {model}</Text>
-          <Text style={styles.specs}>{specs}</Text>
-          <Text style={styles.price}>{dailyPrice} DKK/day</Text>
-        </View>
+      <View style={styles.info}>
+        <Text style={styles.title} numberOfLines={1}>{brand} {model}</Text>
+        {specs ? <Text style={styles.specs}>{specs}</Text> : null}
+        <Text style={styles.price}>{dailyPrice} DKK/day</Text>
       </View>
 
       <TouchableOpacity style={styles.button} onPress={onPress}>
-        <Text style={styles.buttonText}>Book</Text>
+        <Text style={styles.buttonText}>Rent</Text>
       </TouchableOpacity>
     </View>
   );
@@ -40,47 +38,46 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 8,
-    padding: 12,
-    marginBottom: 12,
-  },
-  row: {
+    padding: 10,
+    marginBottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
   },
   image: {
-    width: 72,
-    height: 52,
+    width: 76,
+    height: 56,
     borderRadius: 6,
-    backgroundColor: colors.surfaceSecondary,
-    marginRight: 12,
+    backgroundColor: colors.gray,
+    marginRight: 10,
   },
   info: {
     flex: 1,
   },
   title: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: colors.primary,
-  },
-  specs: {
-    fontSize: 13,
-    color: colors.textSecondary,
-    marginVertical: 2,
-  },
-  price: {
     fontSize: 15,
     fontWeight: 'bold',
     color: colors.primary,
   },
+  specs: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    marginVertical: 2,
+  },
+  price: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: colors.primary,
+  },
   button: {
-    backgroundColor: colors.blue,
-    paddingVertical: 10,
+    backgroundColor: colors.turquoise,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
     borderRadius: 6,
-    alignItems: 'center',
+    marginLeft: 8,
   },
   buttonText: {
-    color: colors.surface,
+    color: '#FFFFFF',
     fontWeight: 'bold',
+    fontSize: 13,
   },
 });

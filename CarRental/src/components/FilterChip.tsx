@@ -23,24 +23,22 @@ export function FilterChip({ label, selected, onPress }: Props) {
 
 const styles = StyleSheet.create({
   chip: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
+    backgroundColor: colors.gray,
     borderRadius: 6,
     paddingVertical: 8,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     marginRight: 8,
+    marginBottom: 8,
   },
   chipSelected: {
-    backgroundColor: colors.blue,
-    borderColor: colors.blue,
+    backgroundColor: colors.turquoise,
   },
   text: {
-    color: colors.textSecondary,
+    color: colors.primary,
     fontSize: 13,
   },
   textSelected: {
-    color: colors.surface,
+    color: '#FFFFFF',
     fontWeight: 'bold',
   },
 });
