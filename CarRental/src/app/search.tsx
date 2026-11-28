@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableOpacity } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-
+import { useRouter } from 'expo-router';
+import { useFilters } from '../context/FiltersContext';
 import { getCachedCars } from '../services/storageService';
 import { Car } from '../services/mockCars';
 import { CarCard } from '../components/CarCard';
@@ -11,21 +11,7 @@ export default function SearchScreen() {
 
   const router = useRouter();
 
-  const {
-    fuel,
-    doors,
-    trunk,
-    maxPrice,
-    brand,
-    carType,
-  } = useLocalSearchParams<{
-    fuel?: string;
-    doors?: string;
-    trunk?: string;
-    maxPrice?: string;
-    brand?: string;
-    carType?: string;
-  }>();
+  const { fuel, doors, trunk, maxPrice, brand, carType } = useFilters().filters;
 
   useEffect(() => {
     const loadCars = async () => {
@@ -40,14 +26,11 @@ export default function SearchScreen() {
     const matchesFuel =
       !fuel || car.fuelType === fuel;
   
-    const matchesDoors =
-      !doors || car.doors === Number(doors);
+  const matchesDoors = !doors || car.doors === doors;
+
+  const matchesTrunk = !trunk || car.trunkCapacity >= trunk;
   
-    const matchesTrunk =
-      !trunk || car.trunkCapacity >= Number(trunk);
-  
-    const matchesPrice =
-      !maxPrice || car.dailyPrice <= Number(maxPrice);
+  const matchesPrice = car.dailyPrice <= maxPrice;
 
     const matchesBrand =
       !brand || car.brand === brand;

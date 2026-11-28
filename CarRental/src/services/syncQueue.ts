@@ -81,12 +81,17 @@ export async function submitBooking(bookingData: BookingPayload): Promise<SyncQu
         return fresh.find((i) => i.queueId === item.queueId) || item;
     }
 
+// Waiting or confirmed bookings can be cancelled until the pick-up day
+export function canCancel(item: SyncQueueItem): boolean {
+    const now = new Date();
+    const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    return (item.syncStatus === "queued" || item.syncStatus === "confirmed") && item.bookingData.startDate >= today;
+    }
 
 export async function cancelQueueItem(queueId: string): Promise<boolean> {
     const queue = await getQueue();
     const item = queue.find((i) => i.queueId === queueId);
-    if (!item || item.syncStatus !== "queued") return false;
-    
+    if (!item || !canCancel(item)) return false;    
     item.syncStatus = "cancelled";
     item.nextRetryAt = undefined;
     await saveQueue(queue);

@@ -1,48 +1,57 @@
 import React, { useState } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-} from 'react-native';
+import {StyleSheet,
+        Text,
+        View,
+        TouchableOpacity,
+        ScrollView,
+      } from 'react-native';
 import { useRouter } from 'expo-router';
 import { FilterChip } from '../components/FilterChip';
 import { PriceSlider } from '../components/PriceSlider';
+import { noFilters, useFilters } from '../context/FiltersContext';
 
 export default function FiltersScreen() {
   const router = useRouter();
 
-  const [selectedFuel, setSelectedFuel] = useState<string | null>(null);
-  const [selectedDoors, setSelectedDoors] = useState<number | null>(null);
-  const [selectedTrunk, setSelectedTrunk] = useState<number | null>(null);
-  const [maxPrice, setMaxPrice] = useState<number>(1000);
-  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
-  const [selectedCarType, setSelectedCarType] = useState<string | null>(null);
+const { filters, setFilters } = useFilters();
+
+  const [selectedFuel, setSelectedFuel] = useState(filters.fuel);
+  const [selectedDoors, setSelectedDoors] = useState(filters.doors);
+  const [selectedTrunk, setSelectedTrunk] = useState(filters.trunk);
+  const [maxPrice, setMaxPrice] = useState(filters.maxPrice);
+  const [selectedBrand, setSelectedBrand] = useState(filters.brand);
+  const [selectedCarType, setSelectedCarType] = useState(filters.carType);
 
   const applyFilters = () => {
-    router.push({
-      pathname: '/search',
-      params: {
-        fuel: selectedFuel ?? '',
-        doors: selectedDoors?.toString() ?? '',
-        trunk: selectedTrunk?.toString() ?? '',
-        maxPrice: maxPrice.toString(),
-        brand: selectedBrand ?? '',
-        carType: selectedCarType ?? '',
-      },
+    setFilters({
+      fuel: selectedFuel,
+      doors: selectedDoors,
+      trunk: selectedTrunk,
+      maxPrice,
+      brand: selectedBrand,
+      carType: selectedCarType,
     });
+    router.dismissTo('/search');
+  };
+
+  const clearFilters = () => {
+    setSelectedFuel(noFilters.fuel);
+    setSelectedDoors(noFilters.doors);
+    setSelectedTrunk(noFilters.trunk);
+    setMaxPrice(noFilters.maxPrice);
+    setSelectedBrand(noFilters.brand);
+    setSelectedCarType(noFilters.carType);
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
       <Text style={styles.title}>Filters</Text>
           <PriceSlider
               value={maxPrice}
               min={300}
               max={1500}
               step={50}
-              onValueChange={setMaxPrice}
-           />
+              onValueChange={setMaxPrice}/>
       <Text style={styles.sectionTitle}>Powertrain</Text>
 
       <View style={styles.filterGroup}>
@@ -98,11 +107,6 @@ export default function FiltersScreen() {
           onPress={() => setSelectedDoors(4)}
         />
 
-        <FilterChip
-          label="5 doors"
-          selected={selectedDoors === 5}
-          onPress={() => setSelectedDoors(5)}
-        />
       </View>
 
       <Text style={styles.sectionTitle}>Trunk capacity</Text>
@@ -174,16 +178,24 @@ export default function FiltersScreen() {
       >
         <Text style={styles.buttonText}>Apply filters</Text>
       </TouchableOpacity>
-    </View>
+
+      <TouchableOpacity style={styles.clear} onPress={clearFilters}>
+        <Text>Clear filters</Text>
+      </TouchableOpacity>
+
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F4F5F7',
-    padding: 24,
-  },
+  screen: {
+      flex: 1,
+      backgroundColor: '#F4F5F7',
+    },
+
+    container: {
+      padding: 24,
+    },
 
   title: {
     fontSize: 24,
@@ -205,12 +217,17 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: '#00A896',
-    padding: 14,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: 32,
-  },
+      backgroundColor: '#00B4B6',
+      padding: 14,
+      borderRadius: 8,
+      alignItems: 'center',
+      marginTop: 32,
+    },
+
+    clear: {
+      padding: 14,
+      alignItems: 'center',
+    },
 
   buttonText: {
     color: '#FFFFFF',

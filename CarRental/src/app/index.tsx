@@ -55,8 +55,7 @@ export default function HomeScreen() {
 
       <TouchableOpacity
         style={styles.input}
-        onPress={() => setBookingDetails('Odense', startDate, endDate)}
-      >
+        onPress={() => router.push('/pick-location')}>
         <Text>{location || 'Select location'}</Text>
       </TouchableOpacity>
 
@@ -98,13 +97,6 @@ export default function HomeScreen() {
         onPress={() => router.push('/filters')}
       >
         <Text>Filters</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={styles.secondaryButton}
-        onPress={() => router.push('/explore')}
-      >
-        <Text>View map</Text>
       </TouchableOpacity>
 
       {selecting && (
