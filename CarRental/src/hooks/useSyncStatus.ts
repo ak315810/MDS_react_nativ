@@ -26,7 +26,7 @@ export function useSyncStatus() {
         }
 
     useEffect(() => {
-        refreshQueue();
+        getQueue().then((data) => { setQueue(data); setLoading(false); });
 
         const timer = setInterval(async() => {
             await processQueue();

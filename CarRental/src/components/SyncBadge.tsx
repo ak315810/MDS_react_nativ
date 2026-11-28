@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { colors } from '../constants/theme';
 
 interface Props {
-  status: 'confirmed' | 'queued' | 'failed';
+  status: 'confirmed' | 'queued' | 'failed' | 'cancelled';
 }
 
 export function SyncBadge({ status }: Props) {
@@ -21,6 +21,15 @@ export function SyncBadge({ status }: Props) {
     return (
       <View style={[styles.badge, { borderColor: colors.red }]}>
         <Text style={[styles.text, { color: colors.red }]}>Failed</Text>
+      </View>
+    );
+  }
+
+  //for bookings the user cancelled
+  if (status === 'cancelled') {
+    return (
+      <View style={[styles.badge, { borderColor: colors.textSecondary, backgroundColor: colors.surfaceSecondary }]}>
+        <Text style={[styles.text, { color: colors.textSecondary }]}>Cancelled</Text>
       </View>
     );
   }

@@ -1,5 +1,5 @@
 import { useNetInfo } from '@react-native-community/netinfo';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CardDetails, cardError, CardForm, emptyCard } from '../components/CardForm';
@@ -14,6 +14,8 @@ import { getCachedCars } from '../services/storageService';
 import { submitBooking } from '../services/syncQueue';
 import { BookingPayload, PaymentMethod } from '../services/syncTypes';
 import { useBooking } from '../context/BookingContext';
+import { authService } from '../services/authService';
+import { isCarBooked } from '../services/availability';
 
 const paymentOptions: { method: PaymentMethod; label: string }[] = [
   { method: 'card', label: 'Card' },
@@ -110,9 +112,17 @@ export default function CheckoutScreen() {
     };
 
     try {
-      const item = await submitBooking(payload);
-      router.replace({ pathname: '/confirmation', params: { queueId: item.queueId } });
-    } catch (e) {
+      if (await isCarBooked(car.vehicleId, startDate, endDate)) {
+        setError('This car is already booked for those dates.');
+        setSubmitting(false);
+        return;
+      }
+      const user = await authService.getCurrentUser();
+      const item = await submitBooking({ ...payload, userId: user?.email });
+      // Close search, details and checkout, so going back cannot reopen a finished booking
+      router.dismissAll();
+      router.push({ pathname: '/confirmation', params: { queueId: item.queueId } });    } catch (e) {
+      
       console.error('Booking submit error:', e);
       setError('The booking could not be saved on this device. Please try again.');
       setSubmitting(false);
@@ -152,6 +162,8 @@ export default function CheckoutScreen() {
         </Text>
       )}
       {error && <Text style={styles.error}>{error}</Text>}
+
+      <Link href="/policies" style={styles.terms}>By paying you accept the terms and policies</Link>
 
       {submitting ? (
         <ActivityIndicator size="large" color={colors.blue} />
@@ -197,6 +209,14 @@ const styles = StyleSheet.create({
     rowGap: 8,
     marginBottom: 16,
   },
+
+  terms: {
+    ...typography.bodySecondary,
+    color: colors.turquoise,
+    textDecorationLine: 'underline',
+    marginBottom: 12,
+  },
+
   offline: {
     ...typography.bodySecondary,
     color: colors.textSecondary,

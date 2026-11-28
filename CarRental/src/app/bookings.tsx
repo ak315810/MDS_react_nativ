@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SyncBadge } from '../components/SyncBadge';
 import { colors, typography } from '../constants/theme';
@@ -7,26 +7,34 @@ import { toBadgeStatus } from '../services/bookingStatus';
 import { Car } from '../services/mockCars';
 import { formatDkk } from '../services/priceCalculator';
 import { getCachedCars } from '../services/storageService';
-import { cancelQueueItem } from '../services/syncQueue';
 import { SyncQueueItem } from '../services/syncTypes';
+import { authService } from '../services/authService';
+import { useFocusEffect, useRouter } from 'expo-router';
 
-export default function BookingsScreen() {
+export function BookingList({ cancelled }: { cancelled: boolean }) {
   const { queue, loading, refreshQueue } = useSyncStatus();
   const [cars, setCars] = useState<Car[]>([]);
+  const [userId, setUserId] = useState<string | undefined>(undefined);
+  const router = useRouter();
 
   useEffect(() => {
     getCachedCars().then(setCars);
   }, []);
 
+  useEffect(() => {
+    authService.getCurrentUser().then((user) => setUserId(user?.email));
+  }, []);
+
   const carName = (vehicleId: string): string => {
     const car = cars.find((c) => c.vehicleId === vehicleId);
     return car ? `${car.brand} ${car.model}` : 'Car';
-  };
+  }; 
 
-  const handleCancel = async (queueId: string) => {
-    await cancelQueueItem(queueId);
-    await refreshQueue();
-  };
+  useFocusEffect(
+    useCallback(() => {
+      refreshQueue();
+    }, [])
+  );
 
   if (loading) {
     return (
@@ -36,10 +44,16 @@ export default function BookingsScreen() {
     );
   }
 
-  const bookings = [...queue].sort((a, b) => b.createdAt - a.createdAt);
+  const bookings = queue
+    .filter((item) => item.bookingData.userId === userId && (item.syncStatus === 'cancelled') === cancelled)    
+    .sort((a, b) => b.createdAt - a.createdAt);
 
-  const renderItem = ({ item }: { item: SyncQueueItem }) => (
-    <View style={styles.card}>
+const renderItem = ({ item }: { item: SyncQueueItem }) => (
+    <Pressable
+      style={styles.card}
+      accessibilityRole="button"
+      onPress={() => router.push({ pathname: '/booking/[id]', params: { id: item.queueId } })}
+    >
       <View style={styles.row}>
         <Text style={styles.title}>{carName(item.bookingData.vehicleId)}</Text>
         <SyncBadge status={toBadgeStatus(item.syncStatus)} />
@@ -51,15 +65,8 @@ export default function BookingsScreen() {
       {item.referenceCode && <Text style={styles.reference}>Ref: {item.referenceCode}</Text>}
       {item.errorMessage && <Text style={styles.error}>{item.errorMessage}</Text>}
 
-      {item.syncStatus === 'queued' && (
-        <Pressable
-          style={({ pressed }) => [styles.cancelButton, pressed && styles.cancelPressed]}
-          onPress={() => handleCancel(item.queueId)}
-        >
-          <Text style={styles.cancelText}>Cancel booking</Text>
-        </Pressable>
-      )}
-    </View>
+      <Text style={styles.reference}>View details</Text>
+    </Pressable>
   );
 
   return (
@@ -69,9 +76,22 @@ export default function BookingsScreen() {
       data={bookings}
       keyExtractor={(item) => item.queueId}
       renderItem={renderItem}
-      ListEmptyComponent={<Text style={styles.empty}>You have no bookings yet.</Text>}
+      ListHeaderComponent={
+        cancelled ? null : (
+          <Pressable style={styles.cancelledLink} accessibilityRole="button" onPress={() => router.push('/cancelled-bookings')}>
+            <Text style={styles.reference}>Cancelled bookings</Text>
+          </Pressable>
+        )
+      }
+      ListEmptyComponent={
+        <Text style={styles.empty}>{cancelled ? 'No cancelled bookings.' : 'You have no bookings yet.'}</Text>
+      }
     />
   );
+}
+
+export default function BookingsScreen() {
+  return <BookingList cancelled={false} />;
 }
 
 const styles = StyleSheet.create({
@@ -142,5 +162,9 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     textAlign: 'center',
     marginTop: 32,
+  },
+  cancelledLink: {
+    alignSelf: 'flex-end',
+    marginBottom: 12,
   },
 });

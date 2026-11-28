@@ -1,18 +1,16 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
+import { PolicySummary } from '../components/PolicySummary';
+import { colors, spacing } from '../constants/theme';
 
 export default function PoliciesScreen() {
   return (
-    <View style={styles.container}>
-      <Text>Terms and Policies</Text>
-    </View>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <PolicySummary />
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+  screen: { flex: 1, backgroundColor: colors.surface },
+  content: { padding: spacing.md },
 });

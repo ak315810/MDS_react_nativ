@@ -23,7 +23,7 @@ export default function ConfirmationScreen() {
     return (
       <View style={styles.container}>
         <Text style={styles.error}>Booking not found.</Text>
-        <Link href="/" style={styles.link}>Back to home</Link>
+        <Link href="/" dismissTo style={styles.link}>Back to home</Link>
       </View>
     );
   }
@@ -66,7 +66,7 @@ export default function ConfirmationScreen() {
       </Text>
 
       <Link href="/bookings" style={styles.link}>My bookings</Link>
-      <Link href="/" style={styles.link}>Back to home</Link>
+      <Link href="/" dismissTo style={styles.link}>Back to home</Link>
     </View>
   );
 }
