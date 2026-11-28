@@ -10,7 +10,6 @@ import { Platform } from 'react-native';
 /**
  * Scandinavian Design System & Theme
  */
-
 export const colors = {
   surface: '#FFFFFF',
   surfaceSecondary: '#EDEDED',
@@ -30,6 +29,13 @@ export const spacing = {
   md: 16,
   lg: 24,
   xl: 32,
+};
+
+export const borderRadius = {
+  sm: 4,
+  md: 8,
+  lg: 12,
+  full: 9999,
 };
 
 export const typography = {
