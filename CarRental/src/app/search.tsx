@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
 
   filterButton: {
-    backgroundColor: '#0047AB',
+    backgroundColor: '#00B4B6', //new color figma
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 6,
