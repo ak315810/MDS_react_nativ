@@ -18,6 +18,7 @@ export default function AccountScreen() {
   const logout = async () => {
     await authService.logout();
     setEmail(null);
+    router.replace('/login');
   };
 
   return (
