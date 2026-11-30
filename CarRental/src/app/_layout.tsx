@@ -1,10 +1,10 @@
+import { BottomBar } from '@/components/BottomBar';
+import { BookingProvider } from '@/context/BookingContext';
+import { FiltersProvider } from '@/context/FiltersContext';
+import { setNetworkStatus } from '@/services/syncQueue';
 import NetInfo from '@react-native-community/netinfo';
 import { Stack } from 'expo-router';
 import { useEffect } from 'react';
-import { setNetworkStatus } from '../services/syncQueue';
-import { BookingProvider } from '@/context/BookingContext';
-import { BottomBar } from '@/components/BottomBar';
-import { FiltersProvider } from '@/context/FiltersContext';
 
 export default function RootLayout() {
   useEffect(() => {
