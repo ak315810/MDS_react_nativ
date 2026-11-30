@@ -1,0 +1,117 @@
+
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import {
+    Alert,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from 'react-native';
+import { PrimaryButton } from '../components/PrimaryButton';
+import { colors, spacing, typography } from '../constants/theme';
+import { authService } from '../services/authService';
+
+export default function LoginScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ redirect?: string }>();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async () => {
+    if (!email.trim() || !password) {
+      Alert.alert('Missing details', 'Please enter your email and password.');
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await authService.login(email.trim().toLowerCase(), password);
+
+      const redirect = params.redirect;
+
+      if (
+        redirect &&
+        (redirect === '/checkout' || redirect === '/account')
+      ) {
+        router.replace(redirect);
+      } else {
+        router.replace('/account');
+      }
+    } catch (error) {
+      Alert.alert(
+        'Login failed',
+        error instanceof Error ? error.message : 'Something went wrong.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Welcome back</Text>
+      <Text style={styles.subtitle}>Log in to your account</Text>
+
+      <Text style={styles.label}>Email</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your email"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+        autoCorrect={false}
+      />
+
+      <Text style={styles.label}>Password</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
+
+      <PrimaryButton
+        title={loading ? 'Logging in...' : 'Log in'}
+        onPress={handleLogin}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: colors.surface,
+    padding: spacing.lg,
+  },
+  title: {
+    ...typography.h1,
+    color: colors.primary,
+    marginBottom: spacing.xs,
+  },
+  subtitle: {
+    ...typography.bodySecondary,
+    color: colors.textSecondary,
+    marginBottom: spacing.lg,
+  },
+  label: {
+    ...typography.bodyPrimary,
+    color: colors.primary,
+    marginBottom: spacing.xs,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 8,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+    color: colors.primary,
+  },
+});
