@@ -261,9 +261,9 @@ export const mockCars: Car[] = [
         dailyPrice: 1150,
         deposit: 4200,
         images: [
-            'https://picsum.photos/seed/mercedes-c-1/960/640',
-            'https://picsum.photos/seed/mercedes-c-2/960/640',
-            'https://picsum.photos/seed/mercedes-c-3/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mercedes-Benz_W206_IMG_6380.jpg/960px-Mercedes-Benz_W206_IMG_6380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Mercedes-Benz_W206_IMG_6381.jpg/960px-Mercedes-Benz_W206_IMG_6381.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mercedes-Benz_W206_Interior.jpg/960px-Mercedes-Benz_W206_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.4085,
@@ -283,8 +283,9 @@ export const mockCars: Car[] = [
         dailyPrice: 410,
         deposit: 1400,
         images: [
-            'https://picsum.photos/seed/peugeot-208-1/960/640',
-            'https://picsum.photos/seed/peugeot-208-2/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg/960px-2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/2020_Peugeot_208_GT_Line_PureTech_1.2_Rear.jpg/960px-2020_Peugeot_208_GT_Line_PureTech_1.2_Rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2020_Peugeot_208_GT_Line_Interior.jpg/960px-2020_Peugeot_208_GT_Line_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.3889,
@@ -304,9 +305,9 @@ export const mockCars: Car[] = [
         dailyPrice: 1350,
         deposit: 5000,
         images: [
-            'https://picsum.photos/seed/ford-mustang-1/960/640',
-            'https://picsum.photos/seed/ford-mustang-2/960/640',
-            'https://picsum.photos/seed/ford-mustang-3/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/2018_Ford_Mustang_GT_5.0_Front.jpg/960px-2018_Ford_Mustang_GT_5.0_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/2018_Ford_Mustang_GT_5.0_Rear.jpg/960px-2018_Ford_Mustang_GT_5.0_Rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/2018_Ford_Mustang_GT_5.0_Interior.jpg/960px-2018_Ford_Mustang_GT_5.0_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.3962,
@@ -326,8 +327,8 @@ export const mockCars: Car[] = [
         dailyPrice: 1050,
         deposit: 3800,
         images: [
-            'https://picsum.photos/seed/vw-multivan-1/960/640',
-            'https://picsum.photos/seed/vw-multivan-2/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/VW_Multivan_T7_1X7A6393.jpg/960px-VW_Multivan_T7_1X7A6393.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/VW_Multivan_T7_1X7A6395.jpg/960px-VW_Multivan_T7_1X7A6395.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.3715,
@@ -347,8 +348,9 @@ export const mockCars: Car[] = [
         dailyPrice: 780,
         deposit: 2600,
         images: [
-            'https://picsum.photos/seed/mazda-cx5-1/960/640',
-            'https://picsum.photos/seed/mazda-cx5-2/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/2017_Mazda_CX-5_SE-L_Nav_2.0_Front.jpg/960px-2017_Mazda_CX-5_SE-L_Nav_2.0_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2017_Mazda_CX-5_SE-L_Nav_2.0_Rear.jpg/960px-2017_Mazda_CX-5_SE-L_Nav_2.0_Rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/2017_Mazda_CX-5_Sport_Nav_Interior.jpg/960px-2017_Mazda_CX-5_Sport_Nav_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.4150,
@@ -368,8 +370,8 @@ export const mockCars: Car[] = [
         dailyPrice: 920,
         deposit: 3000,
         images: [
-            'https://picsum.photos/seed/polestar-2-1/960/640',
-            'https://picsum.photos/seed/polestar-2-2/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Polestar_2_IMG_3636.jpg/960px-Polestar_2_IMG_3636.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Polestar_2_IMG_3637.jpg/960px-Polestar_2_IMG_3637.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.3625,
@@ -389,8 +391,9 @@ export const mockCars: Car[] = [
         dailyPrice: 390,
         deposit: 1300,
         images: [
-            'https://picsum.photos/seed/renault-clio-1/960/640',
-            'https://picsum.photos/seed/renault-clio-2/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/2020_Renault_Clio_RS_Line_TCe_100_1.0_Front.jpg/960px-2020_Renault_Clio_RS_Line_TCe_100_1.0_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2020_Renault_Clio_RS_Line_TCe_100_1.0_Rear.jpg/960px-2020_Renault_Clio_RS_Line_TCe_100_1.0_Rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2020_Renault_Clio_RS_Line_Interior.jpg/960px-2020_Renault_Clio_RS_Line_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.4060,
@@ -410,9 +413,9 @@ export const mockCars: Car[] = [
         dailyPrice: 1650,
         deposit: 6000,
         images: [
-            'https://picsum.photos/seed/porsche-taycan-1/960/640',
-            'https://picsum.photos/seed/porsche-taycan-2/960/640',
-            'https://picsum.photos/seed/porsche-taycan-3/960/640',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2020_Porsche_Taycan_4S_79kWh_Front.jpg/960px-2020_Porsche_Taycan_4S_79kWh_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/2020_Porsche_Taycan_4S_79kWh_Rear.jpg/960px-2020_Porsche_Taycan_4S_79kWh_Rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+            'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2020_Porsche_Taycan_Turbo_S_Interior.jpg/960px-2020_Porsche_Taycan_Turbo_S_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
             latitude: 55.3905,
@@ -421,7 +424,7 @@ export const mockCars: Car[] = [
     }
 ];
 
-const CACHE_KEY = '@cars_cache_v2';
+const CACHE_KEY = '@cars_cache_v3';
 
 // Save cars list to local cache
 export const saveCarsToCache = async (cars: Car[]): Promise<void> => {
