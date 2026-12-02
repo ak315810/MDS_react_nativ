@@ -21,14 +21,6 @@ export interface Car {
     }
 }
 
-const defaultImages = [
-    'https://picsum.photos/400/300?random=1',
-    'https://picsum.photos/400/300?random=2',
-    'https://picsum.photos/400/300?random=3',
-    'https://picsum.photos/400/300?random=4',
-    'https://picsum.photos/400/300?random=5'
-];
-
 export const mockCars: Car[] = [
     {
         vehicleId: '1',
@@ -184,8 +176,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/2020_Hyundai_i20_1.5_Asta_%28O%29_Diesel_%28India%29_interior.png/960px-2020_Hyundai_i20_1.5_Asta_%28O%29_Diesel_%28India%29_interior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
-            latitude: 55.4025,
-            longitude: 10.3875
+            latitude: 55.3915,
+            longitude: 10.3650
         }
     },
     {
@@ -206,8 +198,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2017_Volvo_XC60_D4_R-Design_Automatic_2.0_Interior.jpg/960px-2017_Volvo_XC60_D4_R-Design_Automatic_2.0_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3813, 
-            longitude: 10.3725 
+            latitude: 55.3740, 
+            longitude: 10.3980 
         }
     },
     {
@@ -229,8 +221,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2023_Audi_A4_B9_Avant_Allroad_-_Front_interior_view.jpg/960px-2023_Audi_A4_B9_Avant_Allroad_-_Front_interior_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
-            latitude: 55.4025,
-            longitude: 10.3875
+            latitude: 55.4110,
+            longitude: 10.3790
         }
     },
     {
@@ -251,29 +243,203 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Fiat_500C_-_Flickr_-_David_Villarreal_Fern%C3%A1ndez_%286%29.jpg/960px-Fiat_500C_-_Flickr_-_David_Villarreal_Fern%C3%A1ndez_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3670, 
-            longitude: 10.4280 
+            latitude: 55.3945, 
+            longitude: 10.4050 
+        }
+    },
+    // New fictional vehicles added to populate the map across Odense
+    {
+        vehicleId: '11',
+        brand: 'Mercedes-Benz',
+        model: 'C-Class',
+        productionYear: 2025,
+        fuelType: 'hybrid',
+        carType: 'sedan',
+        doors: 4,
+        trunkCapacity: 455,
+        color: 'black',
+        dailyPrice: 1150,
+        deposit: 4200,
+        images: [
+            'https://picsum.photos/seed/mercedes-c-1/960/640',
+            'https://picsum.photos/seed/mercedes-c-2/960/640',
+            'https://picsum.photos/seed/mercedes-c-3/960/640',
+        ],
+        coordinates: {
+            latitude: 55.4085,
+            longitude: 10.4012
+        }
+    },
+    {
+        vehicleId: '12',
+        brand: 'Peugeot',
+        model: '208',
+        productionYear: 2024,
+        fuelType: 'electric',
+        carType: 'hatchback',
+        doors: 5,
+        trunkCapacity: 311,
+        color: 'yellow',
+        dailyPrice: 410,
+        deposit: 1400,
+        images: [
+            'https://picsum.photos/seed/peugeot-208-1/960/640',
+            'https://picsum.photos/seed/peugeot-208-2/960/640',
+        ],
+        coordinates: {
+            latitude: 55.3889,
+            longitude: 10.3510
+        }
+    },
+    {
+        vehicleId: '13',
+        brand: 'Ford',
+        model: 'Mustang',
+        productionYear: 2025,
+        fuelType: 'gasoline',
+        carType: 'coupe',
+        doors: 2,
+        trunkCapacity: 382,
+        color: 'red',
+        dailyPrice: 1350,
+        deposit: 5000,
+        images: [
+            'https://picsum.photos/seed/ford-mustang-1/960/640',
+            'https://picsum.photos/seed/ford-mustang-2/960/640',
+            'https://picsum.photos/seed/ford-mustang-3/960/640',
+        ],
+        coordinates: {
+            latitude: 55.3962,
+            longitude: 10.3765
+        }
+    },
+    {
+        vehicleId: '14',
+        brand: 'Volkswagen',
+        model: 'Multivan',
+        productionYear: 2025,
+        fuelType: 'diesel',
+        carType: 'minivan',
+        doors: 5,
+        trunkCapacity: 763,
+        color: 'white',
+        dailyPrice: 1050,
+        deposit: 3800,
+        images: [
+            'https://picsum.photos/seed/vw-multivan-1/960/640',
+            'https://picsum.photos/seed/vw-multivan-2/960/640',
+        ],
+        coordinates: {
+            latitude: 55.3715,
+            longitude: 10.4410
+        }
+    },
+    {
+        vehicleId: '15',
+        brand: 'Mazda',
+        model: 'CX-5',
+        productionYear: 2024,
+        fuelType: 'gasoline',
+        carType: 'suv',
+        doors: 5,
+        trunkCapacity: 522,
+        color: 'red',
+        dailyPrice: 780,
+        deposit: 2600,
+        images: [
+            'https://picsum.photos/seed/mazda-cx5-1/960/640',
+            'https://picsum.photos/seed/mazda-cx5-2/960/640',
+        ],
+        coordinates: {
+            latitude: 55.4150,
+            longitude: 10.3580
+        }
+    },
+    {
+        vehicleId: '16',
+        brand: 'Polestar',
+        model: '2',
+        productionYear: 2026,
+        fuelType: 'electric',
+        carType: 'sedan',
+        doors: 5,
+        trunkCapacity: 405,
+        color: 'grey',
+        dailyPrice: 920,
+        deposit: 3000,
+        images: [
+            'https://picsum.photos/seed/polestar-2-1/960/640',
+            'https://picsum.photos/seed/polestar-2-2/960/640',
+        ],
+        coordinates: {
+            latitude: 55.3625,
+            longitude: 10.3820
+        }
+    },
+    {
+        vehicleId: '17',
+        brand: 'Renault',
+        model: 'Clio',
+        productionYear: 2024,
+        fuelType: 'hybrid',
+        carType: 'hatchback',
+        doors: 5,
+        trunkCapacity: 301,
+        color: 'blue',
+        dailyPrice: 390,
+        deposit: 1300,
+        images: [
+            'https://picsum.photos/seed/renault-clio-1/960/640',
+            'https://picsum.photos/seed/renault-clio-2/960/640',
+        ],
+        coordinates: {
+            latitude: 55.4060,
+            longitude: 10.4220
+        }
+    },
+    {
+        vehicleId: '18',
+        brand: 'Porsche',
+        model: 'Taycan',
+        productionYear: 2026,
+        fuelType: 'electric',
+        carType: 'coupe',
+        doors: 4,
+        trunkCapacity: 407,
+        color: 'white',
+        dailyPrice: 1650,
+        deposit: 6000,
+        images: [
+            'https://picsum.photos/seed/porsche-taycan-1/960/640',
+            'https://picsum.photos/seed/porsche-taycan-2/960/640',
+            'https://picsum.photos/seed/porsche-taycan-3/960/640',
+        ],
+        coordinates: {
+            latitude: 55.3905,
+            longitude: 10.4315
         }
     }
 ];
 
-const CACHE_KEY = '@cars_cache';
+const CACHE_KEY = '@cars_cache_v2';
 
+// Save cars list to local cache
 export const saveCarsToCache = async (cars: Car[]): Promise<void> => {
     try {
         const jsonValue = JSON.stringify(cars);
         await AsyncStorage.setItem(CACHE_KEY, jsonValue);
     } catch (e) {
-        console.error('Błąd zapisu bazy aut', e);
+        console.error('Error saving cars to cache:', e);
     }
 };
 
+// Retrieve cars list from local cache
 export const getCarsFromCache = async (): Promise<Car[] | null> => {
     try {
         const jsonValue = await AsyncStorage.getItem(CACHE_KEY);
         return jsonValue != null ? JSON.parse(jsonValue) : null;
     } catch (e) {
-        console.error('Błąd odczytu bazy aut', e);
+        console.error('Error reading cars from cache:', e);
         return null;
     }
 };
