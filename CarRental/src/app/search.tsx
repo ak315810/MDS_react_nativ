@@ -1,17 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, FlatList, TouchableOpacity } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  FlatList,
+  TouchableOpacity,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 import { useFilters } from '../context/FiltersContext';
 import { getCachedCars } from '../services/storageService';
 import { Car } from '../services/mockCars';
 import { CarCard } from '../components/CarCard';
+import { filterCars } from '../services/carFilters';
 
 export default function SearchScreen() {
   const [cars, setCars] = useState<Car[]>([]);
-
   const router = useRouter();
-
-  const { fuel, doors, trunk, maxPrice, brand, carType } = useFilters().filters;
+  const { filters } = useFilters();
 
   useEffect(() => {
     const loadCars = async () => {
@@ -22,31 +27,7 @@ export default function SearchScreen() {
     loadCars();
   }, []);
 
-  const displayedCars = cars.filter((car) => {
-    const matchesFuel =
-      !fuel || car.fuelType === fuel;
-  
-  const matchesDoors = !doors || car.doors === doors;
-
-  const matchesTrunk = !trunk || car.trunkCapacity >= trunk;
-  
-  const matchesPrice = car.dailyPrice <= maxPrice;
-
-    const matchesBrand =
-      !brand || car.brand === brand;
-    
-    const matchesCarType =
-      !carType || car.carType === carType;
-  
-    return (
-  matchesFuel &&
-  matchesDoors &&
-  matchesTrunk &&
-  matchesPrice &&
-  matchesBrand &&
-  matchesCarType
-);
-  });
+  const displayedCars = filterCars(cars, filters);
 
   return (
     <View style={styles.container}>
@@ -60,6 +41,10 @@ export default function SearchScreen() {
           <Text style={styles.filterButtonText}>Filters</Text>
         </TouchableOpacity>
       </View>
+
+      <Text style={styles.resultsCount}>
+        {displayedCars.length} cars found
+      </Text>
 
       <FlatList
         data={displayedCars}
@@ -106,7 +91,7 @@ const styles = StyleSheet.create({
   },
 
   filterButton: {
-    backgroundColor: '#00B4B6', //new color figma
+    backgroundColor: '#00B4B6',
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 6,
@@ -115,6 +100,12 @@ const styles = StyleSheet.create({
   filterButtonText: {
     color: '#FFFFFF',
     fontWeight: 'bold',
+  },
+
+  resultsCount: {
+    fontSize: 14,
+    color: '#666666',
+    marginBottom: 12,
   },
 
   emptyText: {
