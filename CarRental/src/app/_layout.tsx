@@ -4,12 +4,13 @@ import { FiltersProvider } from '@/context/FiltersContext';
 import { authService } from '@/services/authService';
 import { setNetworkStatus } from '@/services/syncQueue';
 import NetInfo from '@react-native-community/netinfo';
-import { Stack, usePathname, useRouter } from 'expo-router';
+import { Stack, useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 export default function RootLayout() {
   const router = useRouter();
   const pathname = usePathname();
+  const query = new URLSearchParams(useGlobalSearchParams<Record<string, string>>()).toString();
   const [authReady, setAuthReady] = useState(false);
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
@@ -20,14 +21,15 @@ export default function RootLayout() {
 
   useEffect(() => {
     let active = true;
-    setAuthReady(false);
+    // Only the first check hides the app: hiding it on every route change would unmount the providers and lose the booking
     const checkAuth = async () => {
       const user = await authService.getCurrentUser();
       if (!active) return;
       if (!user && ['/checkout', '/account'].includes(pathname)) {
         router.replace({
           pathname: '/login',
-          params: { redirect: pathname },
+          // keep the query (e.g. carId) so the user lands back on the same checkout
+          params: { redirect: query ? `${pathname}?${query}` : pathname },
         });
       }
       setAuthReady(true);
@@ -36,7 +38,7 @@ export default function RootLayout() {
     return () => {
       active = false;
     };
-  }, [pathname, router]);
+  }, [pathname, query, router]);
 
   if (!authReady) return null;
 

@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Href, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
   Alert,
@@ -44,11 +44,9 @@ export default function LoginScreen() {
 
       const redirect = params.redirect;
 
-      if (
-        redirect &&
-        (redirect === '/checkout' || redirect === '/account')
-      ) {
-        router.replace(redirect);
+      // only go back to our own protected screens, never an arbitrary link
+      if (redirect && /^\/(checkout|account)(\?|$)/.test(redirect)) {
+        router.replace(redirect as Href);
       } else {
         router.replace('/account');
       }
