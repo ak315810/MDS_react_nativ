@@ -1,4 +1,4 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,7 +11,7 @@ const items = [
     { href: '/account', label: 'Profile', icon: 'person' },
     ] as const;
 
-const hiddenOn = ['/checkout'];
+const hiddenOn = ['/checkout', '/login'];
 
 export function BottomBar() {
     const router = useRouter();
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     },
     item: { flex: 1, alignItems: 'center' },
     pill: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: borderRadius.full },
-    activePill: { backgroundColor: '#E0F6F6' },
+    activePill: { backgroundColor: colors.turquoiseLight },
     label: { ...typography.caption, marginTop: 2 },
     activeLabel: { fontWeight: '700' },
     });

@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   textSelected: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontWeight: 'bold',
   },
 });

@@ -15,18 +15,13 @@ import { submitBooking } from '../services/syncQueue';
 import { BookingPayload, PaymentMethod } from '../services/syncTypes';
 import { useBooking } from '../context/BookingContext';
 import { authService } from '../services/authService';
-import { isCarBooked } from '../services/availability';
+import { isCarBooked, toIsoDate } from '../services/availability';
 
 const paymentOptions: { method: PaymentMethod; label: string }[] = [
   { method: 'card', label: 'Card' },
   { method: 'apple_pay', label: 'Apple Pay' },
   { method: 'google_pay', label: 'Google Pay' },
 ];
-
-function toIsoDate(date: Date): string {
-  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0, 10);
-}
 
 export default function CheckoutScreen() {
   const { carId } = useLocalSearchParams<{ carId: string }>();

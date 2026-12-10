@@ -1,4 +1,7 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+
+const SEARCH_STORAGE_KEY = '@booking_search_v1';
 
 interface BookingContextType {  location: string;
                                 startDate: Date | null;
@@ -14,10 +17,33 @@ export function BookingProvider({children}: {children:ReactNode}) {
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
 
+    // Restore the last search so a reload does not lose it
+    useEffect(() => {
+        AsyncStorage.getItem(SEARCH_STORAGE_KEY)
+            .then((json) => {
+                if (!json) return;
+                const saved = JSON.parse(json);
+                const start = saved.startDate ? new Date(saved.startDate) : null;
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                setLocation(saved.location ?? '');
+                // a pick-up day in the past cannot be booked any more: keep the city, drop the dates
+                if (start && start >= today) {
+                    setStartDate(start);
+                    setEndDate(saved.endDate ? new Date(saved.endDate) : null);
+                }
+            })
+            .catch((e) => console.error('Error loading saved search:', e));
+        }, []);
+
     const setBookingDetails = (loc: string, start:Date | null, end:Date | null) => {
         setLocation(loc);
         setStartDate(start);
         setEndDate(end);
+        AsyncStorage.setItem(
+            SEARCH_STORAGE_KEY,
+            JSON.stringify({ location: loc, startDate: start?.toISOString() ?? null, endDate: end?.toISOString() ?? null })
+        ).catch((e) => console.error('Error saving search:', e));
         };
     
     const calculateDays = () => {

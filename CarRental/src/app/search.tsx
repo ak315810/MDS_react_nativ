@@ -12,20 +12,24 @@ import { getCachedCars } from '../services/storageService';
 import { Car } from '../services/mockCars';
 import { CarCard } from '../components/CarCard';
 import { filterCars } from '../services/carFilters';
+import { availableCars } from '../services/availability';
+import { useBooking } from '../context/BookingContext';
+import { colors } from '../constants/theme';
 
 export default function SearchScreen() {
   const [cars, setCars] = useState<Car[]>([]);
   const router = useRouter();
   const { filters } = useFilters();
+  const { location, startDate, endDate } = useBooking();
 
   useEffect(() => {
     const loadCars = async () => {
       const storedCars = await getCachedCars();
-      setCars(storedCars);
+      setCars(await availableCars(storedCars, location, startDate, endDate));
     };
 
     loadCars();
-  }, []);
+  }, [location, startDate, endDate]);
 
   const displayedCars = filterCars(cars, filters);
 
@@ -43,7 +47,7 @@ export default function SearchScreen() {
       </View>
 
       <Text style={styles.resultsCount}>
-        {displayedCars.length} cars found
+        {displayedCars.length} cars available{location ? ` in ${location}` : ''}
       </Text>
 
       <FlatList
@@ -74,7 +78,7 @@ export default function SearchScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     padding: 16,
   },
 
@@ -91,20 +95,20 @@ const styles = StyleSheet.create({
   },
 
   filterButton: {
-    backgroundColor: '#00B4B6',
+    backgroundColor: colors.turquoise,
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 6,
   },
 
   filterButtonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontWeight: 'bold',
   },
 
   resultsCount: {
     fontSize: 14,
-    color: '#666666',
+    color: colors.textSecondary,
     marginBottom: 12,
   },
 

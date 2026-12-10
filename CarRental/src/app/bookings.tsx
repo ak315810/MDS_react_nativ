@@ -33,7 +33,7 @@ export function BookingList({ cancelled }: { cancelled: boolean }) {
   useFocusEffect(
     useCallback(() => {
       refreshQueue();
-    }, [])
+    }, [refreshQueue])
   );
 
   if (loading) {

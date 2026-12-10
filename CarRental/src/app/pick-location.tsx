@@ -3,8 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { colors, spacing } from '../constants/theme';
 import { useBooking } from '../context/BookingContext';
-
-const cities = ['Copenhagen', 'Aarhus', 'Odense', 'Aalborg', 'Esbjerg'];
+import { cities } from '../services/locations';
 
 export default function PickLocationScreen() {
     const router = useRouter();
@@ -12,12 +11,12 @@ export default function PickLocationScreen() {
 
     return (
         <View style={styles.container}>
-        {cities.map((city) => (
+        {cities.map(({ name }) => (
             <PrimaryButton
-            key={city}
-            title={city}
+            key={name}
+            title={name}
             onPress={() => {
-                setBookingDetails(city, startDate, endDate);
+                setBookingDetails(name, startDate, endDate);
                 router.back();
             }}
             />

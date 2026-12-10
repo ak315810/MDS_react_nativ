@@ -80,7 +80,9 @@ export function DateRangeCalendar({ startDate, endDate, selecting, onSelect }: P
                 style={[styles.day, inRange && styles.dayInRange, isEdge && styles.daySelected]}
                 disabled={disabled}
                 onPress={() => onSelect(day)}
+                accessibilityRole="button"
                 accessibilityLabel={day.toDateString()}
+                accessibilityState={{ disabled, selected: isEdge }}
               >
                 <Text
                   style={[

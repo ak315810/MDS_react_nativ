@@ -15,6 +15,7 @@ import {
   MAX_DAILY_PRICE,
 } from '../context/FiltersContext';
 import { mockCars } from '../services/mockCars';
+import { colors } from '../constants/theme';
 
 const brands = [...new Set(mockCars.map(car => car.brand))].sort();
 const carTypes = [...new Set(mockCars.map(car => car.carType))].sort();
@@ -204,7 +205,7 @@ export default function FiltersScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#F4F5F7',
+    backgroundColor: colors.gray,
   },
 
   container: {
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: '#00B4B6',
+    backgroundColor: colors.turquoise,
     padding: 14,
     borderRadius: 8,
     alignItems: 'center',
@@ -244,7 +245,7 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontWeight: 'bold',
   },
 });
