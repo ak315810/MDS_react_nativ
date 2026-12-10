@@ -12,6 +12,7 @@ export interface Car {
     doors: number;
     trunkCapacity: number;
     color: string;
+    city: string;
     dailyPrice: number;
     deposit: number;
     images: string[];
@@ -32,6 +33,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 286,
         color: 'red',
+        city: 'Odense',
         dailyPrice: 450,
         deposit: 1500,
         images: [
@@ -54,6 +56,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 381,
         color: 'silver',
+        city: 'Copenhagen',
         dailyPrice: 600,
         deposit: 2000,
         images: [
@@ -63,8 +66,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg/960px-Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3670, 
-            longitude: 10.4280 
+            latitude: 55.6472, 
+            longitude: 12.6080 
         }
     },
     {
@@ -77,6 +80,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 600,
         color: 'blue',
+        city: 'Aarhus',
         dailyPrice: 650,
         deposit: 2000,
         images: [
@@ -85,8 +89,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Skoda_Octavia_IV_interior.jpg/960px-Skoda_Octavia_IV_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3980, 
-            longitude: 10.3920 
+            latitude: 56.1650, 
+            longitude: 10.2076 
         }
     },
     {
@@ -99,6 +103,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 587,
         color: 'green',
+        city: 'Aalborg',
         dailyPrice: 800,
         deposit: 2500,
         images: [
@@ -108,8 +113,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Kia_Sportage_Signature_NQ5_PE_Black_%282%29.jpg/960px-Kia_Sportage_Signature_NQ5_PE_Black_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3820, 
-            longitude: 10.4190 
+            latitude: 57.0349, 
+            longitude: 9.9524 
         }
     },
     {
@@ -122,6 +127,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 561,
         color: 'white',
+        city: 'Esbjerg',
         dailyPrice: 950,
         deposit: 3000,
         images: [
@@ -131,8 +137,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tesla_Model_3_interior.jpg/960px-Tesla_Model_3_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3813, 
-            longitude: 10.3725 
+            latitude: 55.4619, 
+            longitude: 8.4436 
         }
     },
     {
@@ -145,6 +151,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 480,
         color: 'grey',
+        city: 'Odense',
         dailyPrice: 1100,
         deposit: 4000,
         images: [
@@ -167,6 +174,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 352,
         color: 'white',
+        city: 'Copenhagen',
         dailyPrice: 380,
         deposit: 1200,
         images: [
@@ -176,8 +184,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/2020_Hyundai_i20_1.5_Asta_%28O%29_Diesel_%28India%29_interior.png/960px-2020_Hyundai_i20_1.5_Asta_%28O%29_Diesel_%28India%29_interior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
-            latitude: 55.3915,
-            longitude: 10.3650
+            latitude: 55.6717,
+            longitude: 12.5450
         }
     },
     {
@@ -190,6 +198,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 483,
         color: 'silver',
+        city: 'Aarhus',
         dailyPrice: 1200,
         deposit: 4500,
         images: [
@@ -198,8 +207,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2017_Volvo_XC60_D4_R-Design_Automatic_2.0_Interior.jpg/960px-2017_Volvo_XC60_D4_R-Design_Automatic_2.0_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3740, 
-            longitude: 10.3980 
+            latitude: 56.1410, 
+            longitude: 10.2136 
         }
     },
     {
@@ -212,6 +221,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 495,
         color: 'black',
+        city: 'Aalborg',
         dailyPrice: 900,
         deposit: 3500,
         images: [
@@ -221,8 +231,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2023_Audi_A4_B9_Avant_Allroad_-_Front_interior_view.jpg/960px-2023_Audi_A4_B9_Avant_Allroad_-_Front_interior_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: {
-            latitude: 55.4110,
-            longitude: 10.3790
+            latitude: 57.0639,
+            longitude: 9.9124
         }
     },
     {
@@ -235,6 +245,7 @@ export const mockCars: Car[] = [
         doors: 2,
         trunkCapacity: 185,
         color: 'grey',
+        city: 'Esbjerg',
         dailyPrice: 420,
         deposit: 1500,
         images: [
@@ -243,8 +254,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Fiat_500C_-_Flickr_-_David_Villarreal_Fern%C3%A1ndez_%286%29.jpg/960px-Fiat_500C_-_Flickr_-_David_Villarreal_Fern%C3%A1ndez_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
         ],
         coordinates: { 
-            latitude: 55.3945, 
-            longitude: 10.4050 
+            latitude: 55.4751, 
+            longitude: 8.4761 
         }
     },
  // New fictional vehicles added to populate the map across Odense
@@ -258,6 +269,7 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 455,
         color: 'black',
+        city: 'Odense',
         dailyPrice: 1150,
         deposit: 4200,
         images: [
@@ -278,6 +290,7 @@ export const mockCars: Car[] = [
         doors: 5,
         trunkCapacity: 311,
         color: 'yellow',
+        city: 'Copenhagen',
         dailyPrice: 410,
         deposit: 1400,
         images: [
@@ -285,8 +298,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/2020_Peugeot_208_GT_Line_PureTech_1.2_Rear.jpg/960px-2020_Peugeot_208_GT_Line_PureTech_1.2_Rear.jpg',
         ],
         coordinates: {
-            latitude: 55.3889,
-            longitude: 10.3510
+            latitude: 55.6691,
+            longitude: 12.5310
         }
     },
     {
@@ -299,14 +312,15 @@ export const mockCars: Car[] = [
         doors: 2,
         trunkCapacity: 382,
         color: 'red',
+        city: 'Aarhus',
         dailyPrice: 1350,
         deposit: 5000,
         images: [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/2018_Ford_Mustang_GT_5.0_Front.jpg/960px-2018_Ford_Mustang_GT_5.0_Front.jpg',
         ],
         coordinates: {
-            latitude: 55.3962,
-            longitude: 10.3765
+            latitude: 56.1632,
+            longitude: 10.1921
         }
     },
     {
@@ -319,6 +333,7 @@ export const mockCars: Car[] = [
         doors: 5,
         trunkCapacity: 763,
         color: 'white',
+        city: 'Aalborg',
         dailyPrice: 1050,
         deposit: 3800,
         images: [
@@ -326,8 +341,8 @@ export const mockCars: Car[] = [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Volkswagen_T7_Multivan_2.0_TSI_%282022%29_%2853461430521%29.jpg/960px-Volkswagen_T7_Multivan_2.0_TSI_%282022%29_%2853461430521%29.jpg',
         ],
         coordinates: {
-            latitude: 55.3715,
-            longitude: 10.4410
+            latitude: 57.0244,
+            longitude: 9.9744
         }
     },
     {
@@ -340,14 +355,15 @@ export const mockCars: Car[] = [
         doors: 5,
         trunkCapacity: 522,
         color: 'red',
+        city: 'Esbjerg',
         dailyPrice: 780,
         deposit: 2600,
         images: [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2018_Mazda_CX-5_2.5L%2C_4.5.20.jpg/960px-2018_Mazda_CX-5_2.5L%2C_4.5.20.jpg',
         ],
         coordinates: {
-            latitude: 55.4150,
-            longitude: 10.3580
+            latitude: 55.4956,
+            longitude: 8.4291
         }
     },
     {
@@ -360,6 +376,7 @@ export const mockCars: Car[] = [
         doors: 5,
         trunkCapacity: 405,
         color: 'grey',
+        city: 'Odense',
         dailyPrice: 920,
         deposit: 3000,
         images: [
@@ -381,14 +398,15 @@ export const mockCars: Car[] = [
         doors: 5,
         trunkCapacity: 301,
         color: 'blue',
+        city: 'Copenhagen',
         dailyPrice: 390,
         deposit: 1300,
         images: [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/2020_Renault_Clio_Play_TCe_-_999cc_1.0_%28100PS%29_Petrol_-_Iron_Blue_-_05-2024%2C_Front.jpg/960px-2020_Renault_Clio_Play_TCe_-_999cc_1.0_%28100PS%29_Petrol_-_Iron_Blue_-_05-2024%2C_Front.jpg',
         ],
         coordinates: {
-            latitude: 55.4060,
-            longitude: 10.4220
+            latitude: 55.6862,
+            longitude: 12.6020
         }
     },
     {
@@ -401,14 +419,15 @@ export const mockCars: Car[] = [
         doors: 4,
         trunkCapacity: 407,
         color: 'white',
+        city: 'Aarhus',
         dailyPrice: 1650,
         deposit: 6000,
         images: [
             'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/2020_Porsche_Taycan_Turbo_1.jpg/960px-2020_Porsche_Taycan_Turbo_1.jpg',
         ],
         coordinates: {
-            latitude: 55.3905,
-            longitude: 10.4315
+            latitude: 56.1575,
+            longitude: 10.2471
         }
     }
 ];

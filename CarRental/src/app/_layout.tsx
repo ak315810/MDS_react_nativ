@@ -47,13 +47,12 @@ export default function RootLayout() {
       <FiltersProvider>
         <Stack>
             <Stack.Screen name="index" options={{ title: 'Home' }} />
-            <Stack.Screen name="login" options={{ title: 'Login'}} />
+            <Stack.Screen name="login" options={{ title: 'Login', presentation: 'modal' }} />
             <Stack.Screen name="pick-location" options={{ title: 'Pick-up location' }} />
             <Stack.Screen name="search" options={{ title: 'Search Results' }} />
             <Stack.Screen name="explore" options={{ title: 'Explore' }} />
             <Stack.Screen name="car/[id]" options={{ title: 'Car Details' }} />
             <Stack.Screen name="checkout" options={{ title: 'Booking Details' }} />
-            <Stack.Screen name="payment" options={{ title: 'Payment Details'}} />
             <Stack.Screen name="confirmation" options={{ title: 'Booking Confirmation', headerBackVisible: false, gestureEnabled: false }} />
             <Stack.Screen name="bookings" options={{ title: 'My Bookings'}} />
             <Stack.Screen name="booking-queued" options={{ title: 'Booking Queued'}} />

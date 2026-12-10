@@ -5,8 +5,6 @@
 
 import '@/global.css';
 
-import { Platform } from 'react-native';
-
 /**
  * Scandinavian Design System & Theme
  */
@@ -21,6 +19,7 @@ export const colors = {
   gray: '#EDEDED',
   red: '#CC1100',
   green: '#0F753C',
+  turquoiseLight: '#E0F6F6',
 };
 
 export const spacing = {

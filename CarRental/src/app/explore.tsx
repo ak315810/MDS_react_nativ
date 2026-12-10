@@ -7,20 +7,30 @@ import { Car } from '../services/mockCars';
 import { getCachedCars } from '../services/storageService';
 import { useFilters, noFilters } from '../context/FiltersContext';
 import { filterCars } from '../services/carFilters';
+import { availableCars } from '../services/availability';
+import { useBooking } from '../context/BookingContext';
+import { cities } from '../services/locations';
+import { colors } from '../constants/theme';
 
 export default function ExploreScreen() {
   const [cars, setCars] = useState<Car[]>([]);
   const router = useRouter();
   const { filters, setFilters } = useFilters();
+  const { location, startDate, endDate } = useBooking();
+  const city = cities.find((c) => c.name === location);
+  // the chosen city, or all of Denmark when none is chosen yet
+  const region = city
+    ? { latitude: city.latitude, longitude: city.longitude, latitudeDelta: 0.12, longitudeDelta: 0.12 }
+    : { latitude: 56.1, longitude: 10.4, latitudeDelta: 3.5, longitudeDelta: 4.5 };
 
   useEffect(() => {
     const loadCars = async () => {
       const storedCars = await getCachedCars();
-      setCars(storedCars);
+      setCars(await availableCars(storedCars, location, startDate, endDate));
     };
 
     loadCars();
-  }, []);
+  }, [location, startDate, endDate]);
 
   const displayedCars = filterCars(cars, filters).filter(
     car =>
@@ -32,18 +42,13 @@ export default function ExploreScreen() {
     <View style={styles.container}>
       <MapView
         style={styles.map}
-        initialRegion={{
-          latitude: 55.4038,
-          longitude: 10.4024,
-          latitudeDelta: 0.12,
-          longitudeDelta: 0.12,
-        }}
+        initialRegion={region}
       >
         {displayedCars.map(car => (
           <Marker
             key={car.vehicleId}
             coordinate={car.coordinates}
-            pinColor="#00B4B6"
+            pinColor={colors.turquoise}
           >
             <Callout
               onPress={() => router.push(`/car/${car.vehicleId}`)}
@@ -111,13 +116,13 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#00B4B6',
+    color: colors.turquoise,
     marginVertical: 5,
   },
 
   details: {
     marginTop: 8,
-    color: '#666666',
+    color: colors.textSecondary,
     fontSize: 12,
   },
 
@@ -126,7 +131,7 @@ const styles = StyleSheet.create({
     top: 16,
     left: 16,
     right: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     padding: 12,
     borderRadius: 8,
     flexDirection: 'row',
@@ -141,14 +146,14 @@ const styles = StyleSheet.create({
   },
 
   clearButton: {
-    backgroundColor: '#00B4B6',
+    backgroundColor: colors.turquoise,
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 6,
   },
 
   clearButtonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontWeight: 'bold',
   },
 });

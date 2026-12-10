@@ -33,7 +33,7 @@ export function PriceSlider({
         value={value}
         onValueChange={onValueChange}
         minimumTrackTintColor={colors.turquoise}
-        maximumTrackTintColor="#C0C0C0"
+        maximumTrackTintColor={colors.border}
         thumbTintColor={colors.turquoise}
       />
 

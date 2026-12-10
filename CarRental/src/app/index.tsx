@@ -10,6 +10,7 @@ import { useRouter } from 'expo-router';
 import { DateRangeCalendar, lastReturnDate } from '../components/DateRangeCalendar';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { useBooking } from '../context/BookingContext';
+import { colors } from '../constants/theme';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -79,13 +80,13 @@ export default function HomeScreen() {
       </TouchableOpacity>
 
       {startDate && endDate && (
-        <Text style={{marginBottom: 12, color: '#0047AB', fontWeight: '600' }}>
+        <Text style={{marginBottom: 12, color: colors.turquoise, fontWeight: '600' }}>
           Total number of booking days: {calculateDays()}
         </Text>
       )}
 
       {dateError && (
-        <Text style={{ color: '#C0392B', marginBottom: 8 }}>{dateError}</Text>
+        <Text style={{ color: colors.red, marginBottom: 8 }}>{dateError}</Text>
       )}
 
       <PrimaryButton
@@ -126,7 +127,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     padding: 24,
     justifyContent: 'center',
   },
@@ -145,14 +146,14 @@ const styles = StyleSheet.create({
 
   input: {
     borderWidth: 1,
-    borderColor: '#E5E5E5',
+    borderColor: colors.border,
     borderRadius: 8,
     padding: 14,
     marginBottom: 18,
   },
 
   primaryButton: {
-    backgroundColor: '#0047AB',
+    backgroundColor: colors.turquoise,
     padding: 14,
     borderRadius: 8,
     alignItems: 'center',
@@ -160,13 +161,13 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontWeight: 'bold',
   },
 
   secondaryButton: {
     borderWidth: 1,
-    borderColor: '#E5E5E5',
+    borderColor: colors.border,
     padding: 14,
     borderRadius: 8,
     alignItems: 'center',
@@ -182,7 +183,7 @@ const styles = StyleSheet.create({
   },
 
   modalCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     width: '100%',

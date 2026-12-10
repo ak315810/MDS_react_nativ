@@ -118,7 +118,7 @@ export const authService = {
     try {
       const userJson = await AsyncStorage.getItem(CURRENT_USER_KEY);
       return userJson ? (JSON.parse(userJson) as AuthSessionUser) : null;
-    } catch (error) {
+    } catch {
       return null;
     }
   },

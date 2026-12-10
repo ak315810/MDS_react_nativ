@@ -25,7 +25,12 @@ export function CarCard({ brand, model, dailyPrice, specs, image, imageUrl, onPr
         <Text style={styles.price}>{dailyPrice} DKK/day</Text>
       </View>
 
-      <TouchableOpacity style={styles.button} onPress={onPress}>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={`Rent ${brand} ${model}`}
+      >
         <Text style={styles.buttonText}>Rent</Text>
       </TouchableOpacity>
     </View>
@@ -76,7 +81,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontWeight: 'bold',
     fontSize: 13,
   },
