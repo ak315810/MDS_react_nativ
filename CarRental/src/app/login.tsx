@@ -21,6 +21,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const fromCheckout = /^\/checkout(\?|$)/.test(params.redirect ?? '');
 
   const handleSubmit = async () => {
     if (!email.trim() || !password) {
@@ -42,13 +43,10 @@ export default function LoginScreen() {
         await authService.login(email, password);
       }
 
-      const redirect = params.redirect;
-
-      // only go back to our own protected screens, never an arbitrary link
-      if (redirect && /^\/(checkout|account)(\?|$)/.test(redirect)) {
-        router.replace(redirect as Href);
+      if (fromCheckout) {
+        router.replace(params.redirect as Href);
       } else {
-        router.replace('/account');
+        router.dismissTo('/account');
       }
     } catch (error) {
       Alert.alert(
@@ -130,6 +128,13 @@ export default function LoginScreen() {
             : "Don't have an account? Sign up"}
         </Text>
       </Pressable>
+      {(!fromCheckout || !router.canGoBack()) && (
+        <Pressable style={styles.switchModeButton} onPress={() => router.dismissTo('/')}>
+          <Text style={styles.switchModeText}>
+            {fromCheckout ? 'Back to home' : 'Continue as guest'}
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }
